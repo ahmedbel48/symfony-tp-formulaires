@@ -36,96 +36,36 @@ class Product
     #[ORM\Column(length: 500)]
     private ?string $imageUrl = null;
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'products')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Category $category = null;
 
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
+    public function getId(): ?int { return $this->id; }
 
-    public function setName(string $name): static
-    {
-        $this->name = $name;
-        return $this;
-    }
+    public function getName(): ?string { return $this->name; }
+    public function setName(string $name): static { $this->name = $name; return $this; }
 
-    public function getPrice(): ?string
-    {
-        return $this->price;
-    }
+    public function getPrice(): ?string { return $this->price; }
+    public function setPrice(string $price): static { $this->price = $price; return $this; }
 
-    public function setPrice(string $price): static
-    {
-        $this->price = $price;
-        return $this;
-    }
+    public function getDescription(): ?string { return $this->description; }
+    public function setDescription(string $description): static { $this->description = $description; return $this; }
 
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
+    public function getBrand(): ?string { return $this->brand; }
+    public function setBrand(string $brand): static { $this->brand = $brand; return $this; }
 
-    public function setDescription(string $description): static
-    {
-        $this->description = $description;
-        return $this;
-    }
+    public function getColor(): ?string { return $this->color; }
+    public function setColor(string $color): static { $this->color = $color; return $this; }
 
-    public function getBrand(): ?string
-    {
-        return $this->brand;
-    }
+    public function getConnectivity(): ?string { return $this->connectivity; }
+    public function setConnectivity(string $connectivity): static { $this->connectivity = $connectivity; return $this; }
 
-    public function setBrand(string $brand): static
-    {
-        $this->brand = $brand;
-        return $this;
-    }
+    public function getBatteryLife(): ?string { return $this->batteryLife; }
+    public function setBatteryLife(string $batteryLife): static { $this->batteryLife = $batteryLife; return $this; }
 
-    public function getColor(): ?string
-    {
-        return $this->color;
-    }
+    public function getImageUrl(): ?string { return $this->imageUrl; }
+    public function setImageUrl(string $imageUrl): static { $this->imageUrl = $imageUrl; return $this; }
 
-    public function setColor(string $color): static
-    {
-        $this->color = $color;
-        return $this;
-    }
-
-    public function getConnectivity(): ?string
-    {
-        return $this->connectivity;
-    }
-
-    public function setConnectivity(string $connectivity): static
-    {
-        $this->connectivity = $connectivity;
-        return $this;
-    }
-
-    public function getBatteryLife(): ?string
-    {
-        return $this->batteryLife;
-    }
-
-    public function setBatteryLife(string $batteryLife): static
-    {
-        $this->batteryLife = $batteryLife;
-        return $this;
-    }
-
-    public function getImageUrl(): ?string
-    {
-        return $this->imageUrl;
-    }
-
-    public function setImageUrl(string $imageUrl): static
-    {
-        $this->imageUrl = $imageUrl;
-        return $this;
-    }
+    public function getCategory(): ?Category { return $this->category; }
+    public function setCategory(?Category $category): static { $this->category = $category; return $this; }
 }
